@@ -1,9 +1,17 @@
 <?php
-include 'koneksi.api';
+header("Content-Type: application/json");
 
-header('content-type: application/json');
+include "koneksi.php";
 
-$query = mysqli_query($conn, "SELECT * FROM Motul ORDER BY id DESC");
-$data = mysqli_fetch_all($query, MYSQLI_ASSOC);
+$query = mysqli_query($conn, "SELECT * FROM kopi");
+
+$data = [];
+
+while ($row = mysqli_fetch_assoc($query)) {
+    $data[] = $row;
+}
 
 echo json_encode($data);
+
+mysqli_close($conn);
+?>

@@ -1,12 +1,18 @@
 <?php
 
 $host = "localhost";
-$user = "root ";
+$user = "root";
 $password = "";
-$database = "Motul";
+$database = "kopi";
 
-$conn = mysqli_connect($host, $user, $password, $database);
+$conn = mysqli_connect(
+    $host,
+    $user,
+    $password,
+    $database
+);
 
 if (!$conn) {
-    die("koneksi database gagal: " . mysqli_connect_error());
+    die("Koneksi database gagal: " . mysqli_connect_error());
 }
+?>
